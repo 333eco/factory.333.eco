@@ -63,7 +63,7 @@ html.live .cap, html.live .panel { pointer-events: auto }
 .beat { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 20px 28px }
 a.cap { display: block; color: inherit; text-decoration: none; cursor: pointer }
 a.cap:hover { border-color: color-mix(in oklab, var(--scene-star) 40%, transparent) }
-.cap { pointer-events: auto; max-width: 26rem; padding: 18px 20px 16px; border-radius: 22px; }
+.cap { pointer-events: auto; max-width: 26rem; padding: 18px 20px 16px; border-radius: 22px;
   background: color-mix(in oklab, #101218 78%, transparent);
   border: 1px solid color-mix(in oklab, var(--scene-star) 18%, transparent);
   box-shadow: 0 22px 50px color-mix(in oklab, black 42%, transparent);
