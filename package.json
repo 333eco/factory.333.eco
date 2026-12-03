@@ -1,0 +1,21 @@
+{
+  "name": "factory.333.eco",
+  "version": "0.1.0",
+  "private": true,
+  "author": "Thon Ly",
+  "license": "UNLICENSED",
+  "description": "Factory 333™ — factory.333.eco, a design of the Moon",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "start": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.0.16"
+  }
+}

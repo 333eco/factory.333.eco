@@ -1,0 +1,6 @@
+# factory.333.eco on Cloudflare Pages. A push to main deploys
+# (.github/workflows/cloudflare-pages.yml). By hand:
+#   npm run build && npx wrangler pages deploy
+name = "factory-333-eco"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-03"

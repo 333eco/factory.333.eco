@@ -1,0 +1,104 @@
+/* factory.333.eco — one stylesheet. The scene reads its colors from :root, so there is one copy.
+   The moon stays night in both themes. The words below follow the toggle.
+   Sizes are the estate scale: 12 · 14 · 16 · 20 · 28. */
+:root {
+  --scene-night: #07080d;
+  --scene-stone: #c5c1b8;
+  --scene-blush: #960011;
+  --scene-star: #f4f1ea;
+  --scene-pond: #12151c;
+  --gem-ruby: #c8102e;
+  --gem-fire-opal: #e85d04;
+  --gem-citrine: #f0b429;
+  --gem-emerald: #00a36c;
+  --gem-sapphire: #0f52ba;
+  --gem-amethyst: #9966cc;
+  --gem-diamond: #f4f7ff;
+  --fs-12: 12px; --fs-14: 14px; --fs-16: 16px; --fs-20: 20px; --fs-28: 28px;
+  --l-bg: #f6f3ee; --l-ink: #1c1916; --l-dim: #5c564e; --l-line: #e4ddd2;
+  --d-bg: #12141a; --d-ink: #f4f1ea; --d-dim: #b7b1a6; --d-line: #2a2e38;
+  --bg: var(--l-bg); --ink: var(--l-ink); --dim: var(--l-dim); --line: var(--l-line);
+  font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+}
+html.t-dark { --bg: var(--d-bg); --ink: var(--d-ink); --dim: var(--d-dim); --line: var(--d-line); }
+@media (prefers-color-scheme: dark) {
+  html.t-system { --bg: var(--d-bg); --ink: var(--d-ink); --dim: var(--d-dim); --line: var(--d-line); }
+}
+
+[hidden] { display: none !important }
+*, ::before, ::after { box-sizing: border-box }
+html, body { margin: 0; background: var(--scene-night); color: var(--scene-star) }
+body { font: var(--fs-16)/1.55 "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased }
+html.km body { font-family: "IBM Plex Sans", "Noto Sans Khmer", "Khmer Sangam MN", sans-serif; line-height: 1.75 }
+.t-km { display: none }
+html.km .t-en { display: none }
+html.km .t-km { display: inline }
+a { color: inherit }
+.sm { font-size: .72em; line-height: 0 }
+
+.bar { position: fixed; top: 0; left: 0; right: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: 10px; padding: 12px 20px;
+  background: color-mix(in oklab, var(--scene-night) 55%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px) }
+.wm { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap }
+.seal { width: 22px; height: 22px; display: block }
+.hr { display: flex; align-items: center; gap: 8px }
+.seg { display: inline-flex; border: 1px solid color-mix(in oklab, currentColor 30%, transparent); border-radius: 999px; padding: 2px; font-size: var(--fs-12) }
+.seg button { font: inherit; color: inherit; background: none; border: 0; border-radius: 999px; padding: 6px 12px; min-height: 32px; cursor: pointer }
+.seg button[aria-pressed="true"] { background: currentColor }
+.seg button[aria-pressed="true"] b { color: var(--scene-night); font-weight: 500 }
+.panel .seg button[aria-pressed="true"] b { color: var(--bg) }
+.icon { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid color-mix(in oklab, currentColor 30%, transparent);
+  border-radius: 50%; background: none; color: inherit; cursor: pointer }
+.draft { display: none; flex-basis: 100%; font-size: var(--fs-12); line-height: 1.5; text-align: center; opacity: .78 }
+html.km .draft { display: block }
+
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: none }
+html.live #scene { display: block; pointer-events: auto; touch-action: none; cursor: grab; z-index: 0 }
+main { position: relative; z-index: 1 }
+html.live main { pointer-events: none }
+html.live .cap, html.live .panel { pointer-events: auto }
+.beat { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 20px 28px }
+.cap { pointer-events: auto; max-width: 26rem; padding: 18px 20px 16px; border-radius: 22px;
+  background: color-mix(in oklab, #101218 78%, transparent);
+  border: 1px solid color-mix(in oklab, var(--scene-star) 18%, transparent);
+  box-shadow: 0 22px 50px color-mix(in oklab, black 42%, transparent);
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px) }
+.kicker { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: var(--fs-12);
+  letter-spacing: .16em; text-transform: uppercase; color: #eadccb }
+.kicker .seal { width: 18px; height: 18px }
+.cap1 { font-size: var(--fs-28); line-height: 1.15; font-weight: 600; letter-spacing: -.03em; margin: 0 0 8px }
+html.km .cap1 { font-size: var(--fs-20); line-height: 1.65; letter-spacing: 0 }
+.cap2 { margin: 0; font-size: var(--fs-16); color: color-mix(in oklab, var(--scene-star) 82%, transparent); max-width: 34em }
+.hint { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid color-mix(in oklab, var(--scene-star) 14%, transparent);
+  font-size: var(--fs-12); letter-spacing: .01em; color: color-mix(in oklab, var(--scene-star) 62%, transparent) }
+.still { display: block; margin: 72px -16px 14px }
+.still svg { display: block; width: 100%; height: auto; max-height: 70vh }
+html.live .still { display: none }
+html.stills .beat, html:not(.live) .beat { min-height: 0; justify-content: flex-start; background: var(--scene-night) }
+
+.panel { background: var(--bg); color: var(--ink); padding: 48px 20px 28px }
+.wrap { max-width: 36rem; margin: 0 auto }
+.wrap h2 { font-size: var(--fs-20); font-weight: 600; margin: 0 0 12px }
+.wrap p { margin: 0 0 14px }
+.paper { display: flex; align-items: center; gap: 16px; margin-top: 18px; padding: 16px 16px 16px 14px;
+  text-decoration: none; border-radius: 18px; border: 1px solid var(--line);
+  background: color-mix(in oklab, var(--ink) 4%, var(--bg));
+  box-shadow: 0 1px 0 color-mix(in oklab, white 40%, transparent) inset }
+.paper:hover { border-color: color-mix(in oklab, var(--ink) 35%, var(--line)) }
+.spot { width: 64px; height: 64px; flex: none; border-radius: 14px; background: #07080d }
+.paper-copy { min-width: 0 }
+.paper b { display: block; font-size: var(--fs-16); font-weight: 600; letter-spacing: -.02em; line-height: 1.35 }
+.paper .account { display: block; color: var(--dim); font-size: var(--fs-14); margin-top: 4px }
+.go { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%;
+  border: 1px solid var(--line); font-size: var(--fs-16) }
+.paper:hover .go { background: var(--ink); color: var(--bg); border-color: var(--ink) }
+footer.panel { padding-top: 8px }
+footer p { color: var(--dim); font-size: var(--fs-14); margin: 0 0 10px }
+.row2 { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 8px; border-top: 1px solid var(--line) }
+.who { font-size: var(--fs-14) }
+#toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg);
+  padding: 10px 16px; border-radius: 999px; font-size: var(--fs-14); z-index: 5 }
+@media (max-width: 600px) {
+  .cap1 { font-size: var(--fs-20) }
+}
